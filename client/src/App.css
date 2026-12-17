@@ -1,17 +1,17 @@
 main {
   display: grid;
-  gap: 28px;
+  gap: 32px;
 }
 
 form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
   padding: 24px;
-  border: 1px solid #e1e7ef;
-  border-radius: 14px;
+  border: 1px solid #e4e6ed;
+  border-radius: 12px;
   background: #fff;
-  box-shadow: 0 8px 24px rgb(34 54 74 / 6%);
+  box-shadow: 0 2px 8px rgb(31 41 55 / 4%);
 }
 
 form > div {
@@ -21,10 +21,10 @@ form > div {
 form label,
 main > section label {
   display: grid;
-  gap: 7px;
-  color: #3e4b59;
-  font-size: 0.9rem;
-  font-weight: 600;
+  gap: 8px;
+  color: #555f70;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 form input,
@@ -32,56 +32,68 @@ form select,
 form textarea,
 main > section select {
   width: 100%;
-  min-height: 42px;
-  padding: 9px 11px;
-  border: 1px solid #cfd8e3;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #d5d9e2;
   border-radius: 8px;
-  color: #202a35;
+  color: #252b36;
   background: #fff;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
 form textarea {
-  min-height: 42px;
+  min-height: 40px;
   resize: vertical;
 }
 
-form input:focus,
-form select:focus,
-form textarea:focus,
-main > section select:focus {
-  border-color: #3b78c8;
-  outline: 3px solid rgb(59 120 200 / 16%);
+form input:focus-visible,
+form select:focus-visible,
+form textarea:focus-visible,
+main > section select:focus-visible {
+  border-color: #4f46e5;
+  outline: 3px solid rgb(79 70 229 / 18%);
+  outline-offset: 1px;
 }
 
 form button[type="submit"] {
-  justify-self: start;
-  min-height: 42px;
-  padding: 9px 18px;
-  border: 0;
+  grid-column: 1 / -1;
+  justify-self: end;
+  align-self: start;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid #4f46e5;
   border-radius: 8px;
   color: #fff;
-  background: #2867ad;
-  font-weight: 650;
+  background: #4f46e5;
+  font-weight: 600;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
 }
 
 form button[type="submit"]:hover {
-  background: #1e568f;
+  background: #4338ca;
+}
+
+form button[type="submit"]:focus-visible,
+main > section li article button:focus-visible {
+  outline: 3px solid rgb(79 70 229 / 25%);
+  outline-offset: 2px;
 }
 
 [role="alert"],
 form [id$="-error"] {
-  margin: 6px 0 0;
+  grid-column: 1 / -1;
+  margin: 0;
   color: #b42318;
   font-size: 0.875rem;
 }
 
 [aria-invalid="true"] {
-  border-color: #d92d20;
+  border-color: #dc2626;
 }
 
 main > section {
   display: grid;
-  gap: 14px;
+  gap: 16px;
 }
 
 main > section > label {
@@ -94,7 +106,7 @@ main > section > h2 {
 
 main > section ul {
   display: grid;
-  gap: 12px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -104,55 +116,79 @@ main > section li article {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
-  gap: 6px 16px;
-  padding: 18px 20px;
-  border: 1px solid #e1e7ef;
+  gap: 8px 16px;
+  padding: 20px;
+  border: 1px solid #e4e6ed;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 5px 16px rgb(34 54 74 / 4%);
+  box-shadow: 0 2px 8px rgb(31 41 55 / 4%);
+  transition: border-color 140ms ease, box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+main > section li article:hover {
+  border-color: #d7d9e2;
+  box-shadow: 0 5px 14px rgb(31 41 55 / 7%);
+  transform: translateY(-1px);
 }
 
 main > section li article h3 {
   grid-column: 1;
   margin: 0;
-  font-size: 1.05rem;
+  color: #252b36;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 main > section li article p {
   grid-column: 1 / -1;
   margin: 0;
-  color: #596777;
-  font-size: 0.92rem;
+  color: #737b89;
+  font-size: 0.875rem;
 }
 
 main > section li article p:first-of-type {
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
-  color: #18212b;
+  color: #252b36;
   font-size: 1rem;
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
+}
+
+main > section li article p:nth-of-type(2) {
+  grid-column: 1 / -1;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #4338ca;
+  background: #eef0ff;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 main > section li article button {
   grid-column: 2;
-  grid-row: 2 / span 4;
+  grid-row: 3 / span 2;
   align-self: end;
-  padding: 8px 12px;
-  border: 1px solid #f1b8b4;
-  border-radius: 7px;
+  padding: 6px 10px;
+  border: 1px solid #dc6b6b;
+  border-radius: 8px;
   color: #b42318;
-  background: #fff5f4;
-  font-weight: 600;
+  background: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: color 140ms ease, background-color 140ms ease;
 }
 
 main > section li article button:hover {
-  border-color: #d92d20;
-  background: #fee4e2;
+  color: #fff;
+  background: #c62828;
 }
 
 main > section:has(#expense-summary-heading) {
-  gap: 12px;
+  gap: 16px;
 }
 
 #expense-summary-heading {
@@ -160,49 +196,87 @@ main > section:has(#expense-summary-heading) {
 }
 
 #expense-summary-heading + p {
+  display: grid;
+  gap: 8px;
+  width: fit-content;
+  min-width: 200px;
   margin: 0;
-  color: #25313d;
-  font-size: 1rem;
+  padding: 16px 20px;
+  border: 1px solid #e4e6ed;
+  border-radius: 12px;
+  color: #737b89;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(31 41 55 / 4%);
+  font-size: 0.875rem;
+}
+
+#expense-summary-heading + p::first-line {
+  color: #555f70;
+  font-weight: 500;
+}
+
+#expense-summary-heading + p {
+  color: #252b36;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
 
 #expense-summary-heading ~ ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 #expense-summary-heading ~ ul li {
-  padding: 10px 14px;
-  border: 1px solid #e1e7ef;
-  border-radius: 9px;
-  color: #3e4b59;
+  padding: 6px 10px;
+  border: 1px solid #e4e6ed;
+  border-radius: 999px;
+  color: #555f70;
   background: #fff;
-  font-size: 0.9rem;
-  box-shadow: 0 3px 10px rgb(34 54 74 / 4%);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
 }
 
 [role="status"] {
-  color: #596777;
+  color: #737b89;
+}
+
+main > section > p:not([role="alert"]):not([role="status"]) {
+  margin: 0;
+  padding: 28px 20px;
+  border: 1px dashed #d5d9e2;
+  border-radius: 12px;
+  color: #737b89;
+  background: rgb(255 255 255 / 65%);
+  text-align: center;
 }
 
 @media (max-width: 600px) {
   main {
-    gap: 22px;
+    gap: 24px;
   }
 
   form {
     grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 18px;
+    gap: 16px;
+    padding: 16px;
   }
 
   form button[type="submit"] {
+    grid-column: 1;
+    justify-self: stretch;
     width: 100%;
   }
 
   main > section li article {
-    padding: 15px;
-    gap: 6px 10px;
+    padding: 16px;
+    gap: 8px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  main > section li article {
+    padding: 12px;
   }
 }
