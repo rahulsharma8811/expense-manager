@@ -3,11 +3,13 @@ require("dotenv").config();
 const cors = require("cors");
 const express = require("express");
 const mongoose = require("mongoose");
+const expenseRoutes = require("./routes/expenseRoutes");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use("/api/expenses", expenseRoutes);
 
 mongoose
   .connect(process.env.MONGO_URI)
