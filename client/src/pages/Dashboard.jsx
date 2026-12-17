@@ -11,7 +11,9 @@ import ExpenseList from "../components/ExpenseList";
 import Summary from "../components/Summary";
 
 function getErrorMessage(error) {
-  return error.response?.data?.message || error.message || "Something went wrong.";
+  return error.response
+    ? error.response.data.message
+    : "Cannot reach the server. Please check that the backend is running and try again.";
 }
 
 function Dashboard() {

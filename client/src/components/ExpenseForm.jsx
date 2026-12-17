@@ -69,7 +69,11 @@ function ExpenseForm({ onSubmit }) {
       setFormData(createInitialFormData());
       setErrors({});
     } catch (error) {
-      setSubmitError(error.message || "Unable to save the expense.");
+      setSubmitError(
+        error.response
+          ? error.response.data.message
+          : "Cannot reach the server. Please check that the backend is running and try again."
+      );
     }
   };
 
