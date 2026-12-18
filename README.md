@@ -163,11 +163,11 @@ Covered cases include: valid create (201), negative amount (400), invalid catego
 
 | Dashboard | Validation error |
 |-----------|------------------|
-| ![Dashboard](screenshots/20_Frontend_dashboard) | ![Validation](screenshots/validation-error.png) |
+| ![Dashboard](screenshots/20_Frontend_dashboard) | ![Validation](screenshots/22_Validation_Errorr.png) |
 
 | Backend unreachable | Tests passing |
 |---------------------|---------------|
-| ![Network error](screenshots/network-error.png) | ![Tests](screenshots/tests-passing.png) |
+| ![Network error](screenshots/21_Network_Error.png) | ![Tests](screenshots/12_tests.png) |
 
 ## AI Development Experience (Code0)
 
