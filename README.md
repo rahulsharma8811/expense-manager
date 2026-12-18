@@ -163,7 +163,7 @@ Covered cases include: valid create (201), negative amount (400), invalid catego
 
 | Dashboard | Validation error |
 |-----------|------------------|
-| ![Dashboard](screenshots/20_Frontend_dashboard) | ![Validation](screenshots/22_Validation_Errorr.png) |
+| ![Dashboard](screenshots/20_Frontend_dashboard.png) | ![Validation](screenshots/22_Validation_Error.png) |
 
 | Backend unreachable | Tests passing |
 |---------------------|---------------|
